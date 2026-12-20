@@ -8,6 +8,12 @@ app.use(helmet({ contentSecurityPolicy: { directives: {
   fontSrc: ["'self'", 'https://fonts.gstatic.com'], imgSrc: ["'self'", 'data:', 'https://media.api-sports.io'],
   connectSrc: ["'self'"], workerSrc: ["'self'"], manifestSrc: ["'self'"] } } }));
 app.use(compression());
+const icon = require('./icons');
+app.get('/icons/icon-:size.png', (req, res) => {
+  const s = parseInt(req.params.size, 10);
+  if (![180, 192, 512].includes(s)) return res.sendStatus(404);
+  res.type('png').set('Cache-Control', 'public, max-age=604800').send(icon(s));
+});
 app.use('/api', rateLimit({ windowMs: 60 * 1000, limit: 90, standardHeaders: true, legacyHeaders: false }));
 app.use('/api', require('./routes/api'));
 app.use(express.static(path.join(__dirname, '../public'), { maxAge: '1h', extensions: ['html'] }));
