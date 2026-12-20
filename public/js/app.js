@@ -61,7 +61,7 @@
       var id = f.fixture.id, key = f.goals.home + ':' + f.goals.away;
       var bump = seen[id] && seen[id] !== key ? ' bump' : '';
       seen[id] = key;
-      return '<article class="live" data-open="' + id + '"><div class="live-head">
+      return '<article class="live" data-open="' + id + '"><div class="live-head"><span class="lg">' + esc(f.league.name) + '</span>' +
         '<span class="min"><span class="pulse"></span>' + esc(minute(f)) + '</span>' + favBtn(id) + '</div>' +
         '<div class="live-body"><div class="team"><img src="' + esc(f.teams.home.logo) + '" alt="" loading="lazy">' + esc(f.teams.home.name) + '</div>' +
         '<div class="score"><span class="' + bump + '">' + sc(f.goals.home) + '</span><i>:</i><span class="' + bump + '">' + sc(f.goals.away) + '</span></div>' +
@@ -100,7 +100,7 @@
       return '<section class="group"><div class="group-head"><img src="' + esc(l.logo) + '" alt="" loading="lazy">' + esc(l.name) +
         '<small>' + esc(l.country) + '</small></div>' + g.map(function (f) {
           var on = LIVE[f.fixture.status.short] ? ' on' : '';
-          return '<div class="row" data-open="' + f.fixture.id + '"><span class="time'
+          return '<div class="row" data-open="' + f.fixture.id + '"><span class="time' + on + '">' + esc(stateText(f)) + '</span><div class="teams">' +
             '<div><img src="' + esc(f.teams.home.logo) + '" alt="" loading="lazy"><span>' + esc(f.teams.home.name) + '</span></div>' +
             '<div><img src="' + esc(f.teams.away.logo) + '" alt="" loading="lazy"><span>' + esc(f.teams.away.name) + '</span></div></div>' +
             '<div class="sc' + on + '"><span>' + sc(f.goals.home) + '</span><span>' + sc(f.goals.away) + '</span></div>' + favBtn(f.fixture.id) + '</div>';
