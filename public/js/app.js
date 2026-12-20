@@ -137,7 +137,10 @@
   // ---------- Liqa seçimi ----------
   function buildLeagues() {
     var h = '<button class="opt" data-league="0" aria-pressed="' + !state.league + '">Hamısı</button>';
-    PRIORITY.forEach(function (id) { h += '<button class="opt" data-league="' + id + '" aria-pressed="' + (state.league === id) + '">' + esc(LEAGUES[id]) + '</button>'; });
+        PRIORITY.forEach(function (id) {
+      h += '<div style="display:flex;align-items:center;gap:6px"><button class="opt" style="flex:1" data-league="' + id + '" aria-pressed="' + (state.league === id) + '">' + esc(LEAGUES[id]) + '</button>' +
+        '<a href="/league.html?id=' + id + '" style="color:var(--red);font-weight:700;font-size:13px;padding:8px">Cədvəl</a></div>';
+    });
     $('#leagueList').innerHTML = h;
   }
 
