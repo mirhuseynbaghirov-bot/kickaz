@@ -12,7 +12,16 @@
     get: function (k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
-  var empty = function (t) { return '<div class="empty">' + esc(t) + '</div>'; };
+    var STAR = '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+  var favT = function (tid) {
+    return '<button class="fav" data-ft="' + tid + '" aria-label="Favorit komanda" aria-pressed="' + ((store.get('kickaz:favT') || []).indexOf(tid) > -1) + '">' + STAR + '</button>';
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ft]'); if (!b) return;
+    var tid = +b.dataset.ft, l = store.get('kickaz:favT') || [], i = l.indexOf(tid);
+    if (i > -1) l.splice(i, 1); else l.push(tid);
+    store.set('kickaz:favT', l); b.setAttribute('aria-pressed', i < 0);
+  });
 
   function load() {
     var url = '/api/fixture/' + id;
