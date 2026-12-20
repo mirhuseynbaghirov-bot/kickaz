@@ -1,7 +1,6 @@
 // KickAz service worker. Versiyanı dəyişəndə köhnə cache silinir.
-const V = 'kickaz-v1';
-const SHELL = ['/', '/match.html', '/offline.html', '/css/app.css', '/css/match.css', '/css/pwa.css', '/js/app.js', '/js/match.js', '/js/pwa.js'];
-
+const V = 'kickaz-v2';
+const SHELL = ['/', '/match.html', '/league.html', '/offline.html', '/css/app.css', '/css/match.css', '/css/pwa.css', '/js/app.js', '/js/match.js', '/js/league.js', '/js/pwa.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
