@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Matç | KickAz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/match.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top bar"><a class="back" href="/" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><div class="logo">Kick<b>Az</b></div></header>
+  <p class="status" id="status" aria-live="polite"></p>
+  <section id="hero"><div class="skel" style="height:190px"></div></section>
+  <div class="mtabs" id="mtabs">
+    <button data-p="ev" aria-pressed="true">Hadisələr</button>
+    <button data-p="st" aria-pressed="false">Statistika</button>
+    <button data-p="lu" aria-pressed="false">Heyətlər</button>
+  </div>
+  <section id="ev" class="panel"></section>
+  <section id="st" class="panel" hidden></section>
+  <section id="lu" class="panel" hidden></section>
+</div>
+<script src="/js/match.js" defer></script>
+</body>
+</html>
