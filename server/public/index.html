@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>KickAz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="logo">Kick<b>Az</b></div></header>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div class="days" id="days"></div>
+
+  <section id="liveSec">
+    <h2><span class="pulse"></span>Canlı<small id="liveTime"></small></h2>
+    <div class="live-rail" id="live"></div>
+  </section>
+
+  <section id="fixSec">
+    <h2 id="fixTitle">Oyunlar</h2>
+    <div id="fixtures"></div>
+  </section>
+</div>
+
+<nav class="tabbar" id="tabs" aria-label="Əsas menyu">
+  <button class="tab" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Ana səhifə</button>
+  <button class="tab" data-tab="live"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/></svg>Canlı</button>
+  <button class="tab" data-tab="games"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Oyunlar</button>
+  <button class="tab" data-tab="fav"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/></svg>Favoritlər</button>
+  <button class="tab" data-tab="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Liqalar</button>
+</nav>
+
+<dialog id="dlg">
+  <h3>Liqa seçin</h3>
+  <div id="leagueList"></div>
+  <button class="close" id="closeDlg">Bağla</button>
+</dialog>
+<script src="/js/app.js" defer></script>
+</body>
+</html>
