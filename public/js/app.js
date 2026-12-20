@@ -100,7 +100,7 @@
       return '<section class="group"><div class="group-head"><img src="' + esc(l.logo) + '" alt="" loading="lazy">' + esc(l.name) +
         '<small>' + esc(l.country) + '</small></div>' + g.map(function (f) {
           var on = LIVE[f.fixture.status.short] ? ' on' : '';
-          return '<div class="row"><span class="time' + on + '">' + esc(stateText(f)) + '</span><div class="teams">' +
+          return '<div class="row" data-open="' + f.fixture.id + '"><span class="time'
             '<div><img src="' + esc(f.teams.home.logo) + '" alt="" loading="lazy"><span>' + esc(f.teams.home.name) + '</span></div>' +
             '<div><img src="' + esc(f.teams.away.logo) + '" alt="" loading="lazy"><span>' + esc(f.teams.away.name) + '</span></div></div>' +
             '<div class="sc' + on + '"><span>' + sc(f.goals.home) + '</span><span>' + sc(f.goals.away) + '</span></div>' + favBtn(f.fixture.id) + '</div>';
