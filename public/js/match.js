@@ -47,7 +47,7 @@
     $('#hero').innerHTML = '<div class="hero"><div class="lg">' + esc(f.league.name) + (f.league.round ? ', ' + esc(f.league.round) : '') + '</div>' +
       '<div class="main"><div class="team"><img src="' + esc(f.teams.home.logo) + '" alt="">' + esc(f.teams.home.name) + favT(f.teams.home.id) + '</div>' +
       '<div class="score">' + (started ? '<span>' + (f.goals.home == null ? 0 : f.goals.home) + '</span><i>:</i><span>' + (f.goals.away == null ? 0 : f.goals.away) + '</span>' : '<i>-</i>') + '</div>' +
-      '<div class="team"><img src="' + esc(f.teams.away.logo) + '" alt="">' + esc(f.teams.away.name) + '</div></div>' +
+      '<div class="team"><img src="' + esc(f.teams.away.logo) + '" alt="">' + esc(f.teams.away.name) + favT(f.teams.away.id) + '</div></div>' +
       '<div class="st' + (on ? ' on' : '') + '">' + esc(text) + '</div>' +
       (info.length ? '<div class="info">' + info.join('<br>') + '</div>' : '') + '</div>';
     document.title = f.teams.home.name + ' - ' + f.teams.away.name + ' | KickAz';
