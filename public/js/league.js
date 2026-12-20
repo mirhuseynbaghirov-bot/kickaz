@@ -16,7 +16,7 @@
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
   var FM = { W: 'W', D: 'D', L: 'L' };
-    var STAR = '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+  var STAR = '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/></svg>';
   var favL = function () {
     return '<button class="fav" data-fl="1" aria-label="Favorit liqa" aria-pressed="' + ((store.get('kickaz:favL') || []).indexOf(league) > -1) + '" style="margin-left:auto">' + STAR + '</button>';
   };
@@ -95,13 +95,13 @@
   }
 
   document.addEventListener('click', function (e) {
-        var t = e.target.closest('button'); if (!t) return;
+    var t = e.target.closest('button'); if (!t) return;
     if (t.dataset.fl) {
       var l = store.get('kickaz:favL') || [], i = l.indexOf(league);
       if (i > -1) l.splice(i, 1); else l.push(league);
       store.set('kickaz:favL', l); t.setAttribute('aria-pressed', i < 0); return;
     }
-    if (t.id === 'prev')
+    if (t.id === 'prev') { season--; go(); }
     else if (t.id === 'next' && season < current) { season++; go(); }
     else if (t.id === 'retry') go();
   });
