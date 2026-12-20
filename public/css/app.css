@@ -76,3 +76,4 @@ dialog .opt[aria-pressed=true]{background:var(--red-soft);color:#fff}
 dialog .close{margin-top:10px;width:100%;padding:12px;border-radius:12px;background:var(--raised);font-weight:600}
 @media(min-width:900px){.live{flex-basis:320px}#fixtures{columns:2;column-gap:20px}.group{break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[data-open]{cursor:pointer}
