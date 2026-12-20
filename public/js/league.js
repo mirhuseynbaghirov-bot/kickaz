@@ -71,7 +71,7 @@
       return;
     }
     var l = rec.league;
-    $('#lhead').innerHTML = '<img src="' + esc(l.logo) + '" alt=""><div><h1>' + esc(l.name) + '</h1><small>' + esc(l.country) + '</small></div>';
+    $('#lhead').innerHTML = '<img src="' + esc(l.logo) + '" alt=""><div><h1>' + esc(l.name) + '</h1><small>' + esc(l.country) + '</small></div>' + favL();
     $('#tables').innerHTML = groups.map(function (g) {
       return '<div class="gt">' + (groups.length > 1 ? '<h3>' + esc(g[0].group || '') + '</h3>' : '') + table(g) + '</div>';
     }).join('');
