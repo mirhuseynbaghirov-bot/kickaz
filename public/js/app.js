@@ -61,7 +61,7 @@
       var id = f.fixture.id, key = f.goals.home + ':' + f.goals.away;
       var bump = seen[id] && seen[id] !== key ? ' bump' : '';
       seen[id] = key;
-      return '<article class="live"><div class="live-head">
+      return '<article class="live" data-open="' + id + '"><div class="live-head">
         '<span class="min"><span class="pulse"></span>' + esc(minute(f)) + '</span>' + favBtn(id) + '</div>' +
         '<div class="live-body"><div class="team"><img src="' + esc(f.teams.home.logo) + '" alt="" loading="lazy">' + esc(f.teams.home.name) + '</div>' +
         '<div class="score"><span class="' + bump + '">' + sc(f.goals.home) + '</span><i>:</i><span class="' + bump + '">' + sc(f.goals.away) + '</span></div>' +
