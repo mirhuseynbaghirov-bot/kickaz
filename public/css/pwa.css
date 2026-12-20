@@ -1,0 +1,17 @@
+.kz-ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;animation:kzf .25s ease-out}
+@keyframes kzf{from{opacity:0}to{opacity:1}}
+.kz-sheet{width:min(100%,460px);background:#111;border:1px solid #262626;border-radius:24px 24px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0));animation:kzu .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes kzu{from{transform:translateY(40px)}to{transform:none}}
+.kz-sheet h3{font-family:var(--display);font-size:28px;line-height:1.1;margin-bottom:8px}
+.kz-sheet p{color:#8E8E93;font-size:14px;margin-bottom:16px}
+.kz-sheet ol{margin:0 0 18px 20px;padding:0;font-size:15px;line-height:1.9}
+.kz-sheet ol b{color:#fff}
+.kz-btn{display:block;width:100%;padding:14px;border-radius:14px;background:#E50925;color:#fff;font-weight:700;font-size:15px;text-align:center}
+.kz-btn.ghost{background:#191919;color:#F2F2F2;margin-top:8px;font-weight:600}
+.kz-welcome{position:fixed;inset:0;z-index:60;background:#090909;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;animation:kzf .4s}
+.kz-welcome img{width:112px;height:112px;border-radius:26px;margin-bottom:24px}
+.kz-welcome h2{font-family:var(--display);font-size:44px;line-height:1;margin-bottom:12px}
+.kz-welcome h2 b{color:#E50925}
+.kz-welcome p{color:#8E8E93;max-width:300px;margin-bottom:28px}
+.kz-welcome .kz-btn{max-width:300px}
+@media(prefers-reduced-motion:reduce){.kz-ov,.kz-sheet,.kz-welcome{animation:none}}
