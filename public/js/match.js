@@ -12,6 +12,7 @@
     get: function (k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
+    var empty = function (t) { return '<div class="empty">' + esc(t) + '</div>'; };
     var STAR = '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/></svg>';
   var favT = function (tid) {
     return '<button class="fav" data-ft="' + tid + '" aria-label="Favorit komanda" aria-pressed="' + ((store.get('kickaz:favT') || []).indexOf(tid) > -1) + '">' + STAR + '</button>';
