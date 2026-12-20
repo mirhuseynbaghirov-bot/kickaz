@@ -95,8 +95,13 @@
   }
 
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('button'); if (!t) return;
-    if (t.id === 'prev') { season--; go(); }
+        var t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.fl) {
+      var l = store.get('kickaz:favL') || [], i = l.indexOf(league);
+      if (i > -1) l.splice(i, 1); else l.push(league);
+      store.set('kickaz:favL', l); t.setAttribute('aria-pressed', i < 0); return;
+    }
+    if (t.id === 'prev')
     else if (t.id === 'next' && season < current) { season++; go(); }
     else if (t.id === 'retry') go();
   });
