@@ -175,6 +175,10 @@
   window.addEventListener('online', function () { loadFixtures(); loadLive(); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) loadLive(); });
   setInterval(function () { if (!document.hidden) loadLive(); }, 60000);
-
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('button')) return;
+    var r = e.target.closest('[data-open]');
+    if (r) location.href = '/match.html?id=' + r.dataset.open;
+  });
   buildDays(); buildLeagues(); loadFixtures(); loadLive();
 })();
