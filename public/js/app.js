@@ -81,7 +81,9 @@
   // ---------- Günün oyunları ----------
   function renderFixtures() {
     var list = state.fixtures.filter(function (f) {
-      return (!state.league || f.league.id === state.league) && (!state.favOnly || state.favs.indexOf(f.fixture.id) > -1);
+            var fT = store.get('kickaz:favT', []), fL = store.get('kickaz:favL', []);
+      var isFav = state.favs.indexOf(f.fixture.id) > -1 || fL.indexOf(f.league.id) > -1 || fT.indexOf(f.teams.home.id) > -1 || fT.indexOf(f.teams.away.id) > -1;
+      return (!state.league || f.league.id === state.league) && (!state.favOnly || isFav);
     });
     var box = $('#fixtures');
     if (!list.length) {
