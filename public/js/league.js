@@ -16,6 +16,10 @@
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
   var FM = { W: 'W', D: 'D', L: 'L' };
+    var STAR = '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+  var favL = function () {
+    return '<button class="fav" data-fl="1" aria-label="Favorit liqa" aria-pressed="' + ((store.get('kickaz:favL') || []).indexOf(league) > -1) + '" style="margin-left:auto">' + STAR + '</button>';
+  };
 
   function load() {
     var url = '/api/standings?league=' + league + '&season=' + season, key = 'kickaz:table:' + league + ':' + season;
