@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Cədvəl | KickAz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KickAz">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="/css/pwa.css">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/match.css">
+<style>
+.lhead{display:flex;align-items:center;gap:12px;margin:10px 0 4px}
+.lhead img{width:44px;height:44px;object-fit:contain}
+.lhead h1{font-family:var(--display);font-size:28px;line-height:1.05}
+.lhead small{display:block;font-family:var(--body);font-size:12px;color:var(--muted);font-weight:500}
+.season{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0}
+.season button{width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-size:18px}
+.season button:disabled{opacity:.35}
+.season strong{font-family:var(--display);font-size:22px;min-width:90px;text-align:center}
+.gt{margin-bottom:14px}
+.gt h3{font-family:var(--display);font-size:20px;margin:6px 2px 8px}
+.tw{overflow-x:auto}
+table.st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+table.st th{font-weight:600;color:var(--muted);font-size:11px;text-align:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+table.st td{text-align:center;padding:10px 4px;border-top:1px solid #1d1d1d}
+table.st th:nth-child(2),table.st td:nth-child(2){text-align:left}
+table.st td:first-child{width:30px;font-family:var(--display);font-weight:700;font-size:16px;color:var(--muted);box-shadow:inset 3px 0 0 var(--zone,transparent)}
+.tm{display:flex;align-items:center;gap:8px;min-width:130px;font-weight:600;font-size:14px}
+.tm img{width:20px;height:20px;object-fit:contain;flex:0 0 auto}
+.tm span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:150px}
+table.st td.pts{font-family:var(--display);font-size:18px;font-weight:700;color:var(--text)}
+.fm{display:flex;gap:3px;justify-content:center}
+.fm i{width:15px;height:15px;border-radius:4px;font-size:9px;font-style:normal;font-weight:800;display:grid;place-items:center;color:#090909}
+.fm .W{background:#3ddc84}.fm .D{background:#8E8E93}.fm .L{background:var(--red);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+@media(max-width:520px){.hm{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top bar"><a class="back" href="/" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><div class="logo">Kick<b>Az</b></div></header>
+  <div class="lhead" id="lhead"></div>
+  <div class="season" id="season"><button id="prev" aria-label="Əvvəlki mövsüm">‹</button><strong id="sn"></strong><button id="next" aria-label="Sonrakı mövsüm">›</button></div>
+  <p class="status" id="status" aria-live="polite"></p>
+  <section id="tables"><div class="skel" style="height:260px"></div></section>
+</div>
+<script src="/js/league.js" defer></script>
+<script src="/js/pwa.js" defer></script>
+</body>
+</html>
