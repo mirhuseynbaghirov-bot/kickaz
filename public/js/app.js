@@ -87,7 +87,7 @@
     });
     var box = $('#fixtures');
     if (!list.length) {
-      box.innerHTML = '<div class="empty">' + (state.favOnly ? 'Favorit oyun yoxdur. Oyunun yanındakı ulduza basıb əlavə edin.' : 'Bu seçim üçün oyun tapılmadı.') + '</div>';
+      box.innerHTML = '<div class="empty">' + (state.favOnly ? 'Favorit oyun yoxdur. Oyunun, komandanın və ya liqanın ulduzuna basıb əlavə edin.' : 'Bu seçim üçün oyun tapılmadı.') + '</div>';
       return;
     }
     var groups = {};
